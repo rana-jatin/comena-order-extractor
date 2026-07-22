@@ -1,0 +1,70 @@
+.toast {
+  position: fixed;
+  bottom: var(--space-7);
+  right: var(--space-7);
+  max-width: 22rem;
+  /* A solid success surface, not the text-on-light-green token. Reusing
+     --color-green-text as a background under white text landed at roughly
+     1.9:1 in dark mode — the least readable element in the app sat on its most
+     important moment. */
+  background: var(--color-success-solid);
+  color: var(--color-on-success);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--text-base);
+}
+
+.body {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  opacity: 0.9;
+}
+
+.close {
+  all: unset;
+  cursor: pointer;
+  margin-left: auto;
+  font-size: var(--text-base);
+  opacity: 0.75;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .toast {
+    left: var(--space-5);
+    right: var(--space-5);
+    bottom: var(--space-5);
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: slideIn 0.2s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}

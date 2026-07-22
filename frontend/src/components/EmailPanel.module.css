@@ -1,0 +1,84 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.editLink {
+  all: unset;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.subheading {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.textarea {
+  flex: 1;
+  min-height: 18rem;
+  resize: vertical;
+  font: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.textarea:focus-visible {
+  border-color: var(--color-accent);
+}
+
+/* Once an extraction exists the email stops being an input and becomes the
+   reference document being reviewed — which is also what makes highlighting a
+   span inside it straightforward. */
+.document {
+  flex: 1;
+  min-height: 18rem;
+  max-height: 32rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+
+.mark {
+  background: var(--color-mark-bg);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-mark-border);
+  border-radius: var(--radius-sm);
+  padding: 0 0.1rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}

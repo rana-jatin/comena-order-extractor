@@ -1,0 +1,125 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.stageText {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--leading-tight);
+}
+
+.stageLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.stageDetail {
+  font-size: var(--text-2xs);
+}
+
+.active {
+  color: var(--color-text);
+}
+
+.active .marker {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+.done .marker {
+  border-color: var(--color-green-border);
+  background: var(--color-green-bg);
+  color: var(--color-green-text);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bar {
+  height: 1.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-skeleton);
+  width: 100%;
+}
+
+.barWide {
+  width: 60%;
+}
+
+.barNarrow {
+  width: 35%;
+}
+
+.gap {
+  height: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .active .marker {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .bar {
+    background: linear-gradient(
+      90deg,
+      var(--color-skeleton) 25%,
+      var(--color-hover) 50%,
+      var(--color-skeleton) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}

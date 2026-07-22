@@ -1,0 +1,146 @@
+.wrapper {
+  overflow-x: auto;
+  /* Scroll shadows: the two fixed layers are the "edge" gradients and the two
+     scrolling layers mask them at the extremes, so a shadow only shows on a
+     side that actually has more content. Without this the table scrolls with
+     no indication that it does. */
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, rgba(0, 0, 0, 0)) left center,
+    linear-gradient(to left, var(--color-surface) 30%, rgba(0, 0, 0, 0)) right center,
+    radial-gradient(farthest-side at 0 50%, rgba(16, 20, 30, 0.12), rgba(0, 0, 0, 0)) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(16, 20, 30, 0.12), rgba(0, 0, 0, 0)) right center;
+  background-repeat: no-repeat;
+  background-size: 2.5rem 100%, 2.5rem 100%, 0.75rem 100%, 0.75rem 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table td {
+  vertical-align: top;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border-subtle);
+  min-width: 6rem;
+}
+
+/* Per-column min-widths sized to actual content (# and Qty/Unit need very
+   little, Description needs the most). Without these, the table can collapse
+   a column so far that even short values (dates, short SKUs) wrap one
+   character per line. */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  min-width: 2rem;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  min-width: 6rem;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  min-width: 9.5rem;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+  min-width: 4rem;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  min-width: 4rem;
+}
+
+.table th:nth-child(6),
+.table td:nth-child(6) {
+  min-width: 6.5rem;
+}
+
+.table th:nth-child(7),
+.table td:nth-child(7) {
+  min-width: 6rem;
+}
+
+.lineNo {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border-subtle) !important;
+  padding-top: var(--space-5) !important;
+  vertical-align: top;
+}
+
+/* Below ~640px a seven-column table can only scroll sideways, which is a poor
+   way to review anything. Each row becomes a labelled card instead. */
+@media (max-width: 640px) {
+  .wrapper {
+    overflow-x: visible;
+    background: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    border-bottom: none;
+    min-width: 0;
+    padding: var(--space-1) 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+  }
+
+  .lineNo {
+    display: block;
+    text-align: left;
+    padding: 0 0 var(--space-2) !important;
+    border-bottom: 1px solid var(--color-border-subtle) !important;
+    margin-bottom: var(--space-2);
+  }
+
+  .lineNo::before {
+    content: "Line ";
+  }
+}

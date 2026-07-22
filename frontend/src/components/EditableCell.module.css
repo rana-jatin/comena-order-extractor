@@ -1,0 +1,161 @@
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cell.red {
+  background: var(--color-red-bg);
+  border-color: var(--color-red-border);
+}
+
+.cell.amber {
+  background: var(--color-amber-bg-subtle);
+  border-color: var(--color-amber-border-subtle);
+}
+
+/* A field a human has settled reads as done, not as still-flagged. */
+.cell.resolved {
+  background: var(--color-green-bg);
+  border-color: var(--color-green-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.valueButton {
+  all: unset;
+  cursor: text;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.valueButton:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.valueButton:disabled {
+  cursor: default;
+}
+
+.value {
+  /* break-word (not "anywhere"): wraps long unbroken text without letting the
+     table collapse a column's min-content width to zero and shattering short
+     values like dates or SKUs into one character per line. */
+  overflow-wrap: break-word;
+}
+
+.empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-base);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.details,
+.descriptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.details:empty,
+.descriptions:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.actions:empty {
+  display: none;
+}
+
+.assumption,
+.reason,
+.original {
+  margin: 0;
+  font-size: var(--text-2xs);
+  line-height: var(--leading-tight);
+  color: var(--color-text-muted);
+}
+
+.assumption {
+  font-style: italic;
+}
+
+.reason {
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--color-red-text);
+}
+
+.original {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.originalValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+}
+
+.linkButton {
+  all: unset;
+  cursor: pointer;
+  font-size: var(--text-2xs);
+  color: var(--color-accent);
+  text-decoration: underline;
+  border-radius: var(--radius-sm);
+}
+
+.confirmButton {
+  all: unset;
+  cursor: pointer;
+  align-self: flex-start;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  padding: 0.1rem var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.confirmButton:hover {
+  border-color: var(--color-green-border);
+  color: var(--color-green-text);
+}
